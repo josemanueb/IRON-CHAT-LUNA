@@ -26,8 +26,8 @@ Queda prohibida la redistribución comercial sin autorización expresa del autor
 
 ### 🔐 VERIFICACION
 ```
-SHA256: b5b33e97ed945c4d49c8a56ffc39340f363730aa5daca65532dadc00c30395fe
-Fecha: 2026-10-11 21:21:52
+SHA256: 84354c15fd8856491551f4d83182c0ea4402352ace2a5920f5bf53d3e9c61de3
+Fecha: 2026-12-05 20:20:07
 ```
 
 ### 🆕 v2.1 — Mejoras

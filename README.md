@@ -1,9 +1,9 @@
-# 💪 IRON CHAT - LUNA v2.1 🏋️
+# 💪 IRON CHAT - LUNA v2.2 🏋️
 
 **Chatbot con IA especializado en fitness, nutrición y motivación.**
 
 ![Python](https://img.shields.io/badge/Python-3.12-blue)
-![License](https://img.shields.io/badge/License-MIT-green)
+![License](https://img.shields.io/badge/License-GPLv3-blue)
 ![Platform](https://img.shields.io/badge/Platform-Linux%20%7C%20Windows-lightgrey)
 
 ---
@@ -359,7 +359,7 @@ Probado en:
 | 👨‍💻 **Creador** | ⚡ JMbirner ⚡ |
 | 🤖 **Asistente** | OpenCode |
 | 📅 **Versión** | IRON CHAT v2.2 |
-| 📜 **Licencia** | Educativa y personal |
+| 📜 **Licencia** | GPL-3.0 (ver [LICENSE](LICENSE)) |
 
 ---
 
