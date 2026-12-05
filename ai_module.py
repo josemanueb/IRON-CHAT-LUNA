@@ -4,8 +4,13 @@ import re
 import random
 import signal
 import json
+import logging
+
 from ascii_art import ASCIIArt
 import knowledge
+
+logger = logging.getLogger(__name__)
+
 
 def _project_dir():
     if getattr(sys, 'frozen', False):
@@ -20,7 +25,8 @@ def _load_rutinas():
     try:
         with open(_RUTINAS_PATH, "r", encoding="utf-8") as f:
             return json.load(f)
-    except Exception:
+    except Exception as exc:
+        logger.warning("No se pudo cargar rutinas.json: %s", exc)
         return {}
 
 
@@ -106,8 +112,8 @@ class GPT4AllAI:
                     data = json.load(f)
                 if isinstance(data, dict):
                     return data
-        except Exception:
-            pass
+        except Exception as exc:
+            logger.debug("config.json invalido, se usan los valores por defecto: %s", exc)
         return {}
 
     def _resolve_gpu_layers(self, cfg):
@@ -127,15 +133,15 @@ class GPT4AllAI:
                 if valor < 0:
                     return -1
                 return valor
-            except (TypeError, ValueError):
-                pass
+            except (TypeError, ValueError) as exc:
+                logger.debug("n_gpu_layers invalido en config.json: %s", exc)
         try:
             import llama_cpp
             if getattr(llama_cpp, "llama_supports_gpu_offload", lambda: False)():
                 # -1 deja que llama.cpp vuelque tantas capas como quepan.
                 return -1
-        except Exception:
-            pass
+        except Exception as exc:
+            logger.debug("No se pudo consultar el soporte de GPU de llama_cpp: %s", exc)
         return 0
 
     def _cargar_memorias(self):
@@ -144,15 +150,16 @@ class GPT4AllAI:
                 with open(self._memorias_path, "r", encoding="utf-8") as f:
                     self._memorias = json.load(f)
                 print(f"🧠 Memorias cargadas: {len(self._memorias)} sesiones")
-            except Exception:
+            except Exception as exc:
+                logger.warning("No se pudieron cargar las memorias: %s", exc)
                 self._memorias = []
 
     def _guardar_memorias(self):
         try:
             with open(self._memorias_path, "w", encoding="utf-8") as f:
                 json.dump(self._memorias[-20:], f, ensure_ascii=False, indent=2)
-        except Exception:
-            pass
+        except Exception as exc:
+            logger.warning("No se pudieron guardar las memorias: %s", exc)
 
     def recordar(self, resumen):
         self._memorias.append({"rol": "usuario", "resumen": resumen})
@@ -304,8 +311,8 @@ class GPT4AllAI:
             if resumen:
                 sys += ("\nBASE DE CONOCIMIENTO LOCAL (reutiliza estos datos "
                         "textuales cuando encajen con la pregunta):\n") + resumen + "\n"
-        except Exception:
-            pass
+        except Exception as exc:
+            logger.debug("No se pudo construir el resumen de knowledge: %s", exc)
         return sys
 
     # --- Plantilla de chat y presupuesto de contexto -------------------

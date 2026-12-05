@@ -106,7 +106,7 @@ except urllib.error.URLError as e:
     print("   Revisa tu conexión a internet y vuelve a intentarlo.")
     if os.path.exists(DEST + ".tmp"):
         try: os.remove(DEST + ".tmp")
-        except: pass
+        except Exception: pass
     sys.exit(1)
 
 except Exception as e:
@@ -114,5 +114,5 @@ except Exception as e:
     # Limpiar tmp
     if os.path.exists(DEST + ".tmp"):
         try: os.remove(DEST + ".tmp")
-        except: pass
+        except Exception: pass
     sys.exit(1)

@@ -1,9 +1,10 @@
-# 💪 IRON CHAT - LUNA v2.1 🏋️
+# 💪 IRON CHAT - LUNA v2.2 🏋️
 
 **Chatbot con IA especializado en fitness, nutrición y motivación.**
 
-![Python](https://img.shields.io/badge/Python-3.12-blue)
-![License](https://img.shields.io/badge/License-MIT-green)
+![CI](https://github.com/josemanueb/IRON-CHAT-LUNA/actions/workflows/test.yml/badge.svg)
+![Python](https://img.shields.io/badge/Python-3.10%2B-blue)
+![License](https://img.shields.io/badge/License-GPLv3-blue)
 ![Platform](https://img.shields.io/badge/Platform-Linux%20%7C%20Windows-lightgrey)
 
 ---
@@ -38,7 +39,7 @@
 - **RAM**: 8 GB (mínimo 4 GB)
 - **Disco**: ~1 GB libres (modelo Qwen2.5 1.5B)
 - **SO**: Linux (Deepin, Ubuntu, Debian) o Windows 10/11
-- **Python**: 3.12
+- **Python**: 3.10 – 3.12
 
 ---
 
@@ -92,22 +93,32 @@ python main.py
 ```
 IRON-CHAT-LUNA/
 ├── main.py                 # Interfaz gráfica (Tkinter)
-├── ai_module.py            # Módulo de IA (Llama.cpp)
+├── ai_module.py            # Módulo de IA (Llama.cpp) + modo offline
+├── knowledge.py            # Índice de la base de conocimiento
+├── conocimiento.json       # 23 categorías, 152 keywords, 10 ejercicios
+├── rutinas.json            # Rutinas de entrenamiento
 ├── tts_module.py           # TTS multiplataforma
 ├── face_animation.py       # Cara animada del robot
 ├── ascii_art.py            # 26 dibujos ASCII de gym
 ├── sounds.py               # Sonidos de notificación
+├── audio.py                # Reproducción de música
 ├── progress_tracker.py     # Seguimiento de progreso SQLite
+├── config_store.py         # Configuración validada por tipo y rango
+├── download_worker.py      # Descargas de modelos cancelables
+├── logging_setup.py        # Logging con rotación (2 MB × 3)
+├── hash_utils.py           # Firma SHA256 (normaliza CRLF/LF)
+├── lang.py                 # Textos ES/EN
+├── themes.py               # Temas de la interfaz
 ├── requirements.txt        # Dependencias Python
 ├── install_windows.ps1     # Instalador para Windows
-├── robot-icon.ico          # Icono para Windows
-├── robot-icon.png          # Icono para Linux
-├── robot.jpeg              # Imagen del robot
-├── gymp.jpeg / gym.jpeg    # Fondos del chat
-├── iniciodesesion.wav      # Sonido de inicio
+├── install.sh / install.bat
 ├── generar_firma.py        # Generador de hash SHA256
 ├── verificar_firma.py      # Verificador de integridad
 ├── SIGNATURE.md            # Certificado de autenticidad
+├── test_all.py             # 41 comprobaciones de lógica
+├── test_smoke_gui.py       # Arranca la ventana real
+├── test_download.py        # Prueba de descarga
+├── .github/workflows/test.yml  # CI: Linux + Windows, Python 3.10–3.12
 ├── models/                 # Modelo GGUF (no incluido)
 ├── musica/                 # Tus MP3 motivacionales
 └── venv/                   # Entorno virtual
@@ -352,6 +363,15 @@ Probado en:
 
 ---
 
+## ✅ Calidad
+
+- **CI** en GitHub Actions (`.github/workflows/test.yml`) sobre **Linux y Windows** con Python 3.10, 3.11 y 3.12.
+- `test_all.py`: **41 comprobaciones** de lógica (config, chat, GPU, descargas, SQLite, logging).
+- `test_smoke_gui.py`: construye y arranca la ventana real.
+- `verificar_firma.py`: firma SHA256 del proyecto, independiente de CRLF/LF.
+
+---
+
 ## 👤 Créditos
 
 | Rol | Nombre |
@@ -359,7 +379,7 @@ Probado en:
 | 👨‍💻 **Creador** | ⚡ JMbirner ⚡ |
 | 🤖 **Asistente** | OpenCode |
 | 📅 **Versión** | IRON CHAT v2.2 |
-| 📜 **Licencia** | Educativa y personal |
+| 📜 **Licencia** | GPL-3.0 (ver [LICENSE](LICENSE)) |
 
 ---
 
